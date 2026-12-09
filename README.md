@@ -5,7 +5,7 @@
 Qutin is an undergraduate capstone project. The web app supports account registration, sign-in, and streaming responses from models running locally through Ollama.
 
 - **English Help** explains English grammar and vocabulary, answers questions in English or Chinese, and translates short phrases.
-- **Student Handbook** uses retrieval-augmented generation (RAG). It embeds the question with `all-MiniLM-L6-v2`, retrieves the three closest handbook passages with FAISS, and passes them to Qwen2 to generate an answer. The repository includes the text chunks and FAISS index.
+- **Student Handbook** uses retrieval-augmented generation (RAG). It embeds the question with `all-MiniLM-L6-v2`, retrieves the three closest handbook passages with FAISS, and passes them to Qwen2 to generate an answer.
 
 ## Tech Stack
 
@@ -17,39 +17,55 @@ Qutin is an undergraduate capstone project. The web app supports account registr
 | Models and retrieval | [![Ollama](https://img.shields.io/badge/Ollama-222222?style=flat-square&logo=ollama&logoColor=white)](https://ollama.com/) [![Qwen2](https://img.shields.io/badge/Qwen2-6950EF?style=flat-square&logo=qwen&logoColor=white)](https://qwen.ai/blog?id=qwen2) [![Sentence Transformers: all-MiniLM-L6-v2](https://img.shields.io/badge/Sentence_Transformers-all--MiniLM--L6--v2-334155?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) [![FAISS](https://img.shields.io/badge/FAISS-475569?style=flat-square)](https://faiss.ai/) |
 | PDF processing | PyMuPDF |
 
-## Run Locally
+## Run on Linux
 
-Install Python 3.12, MySQL, and Ollama. Run the following PowerShell commands from the repository root.
+Install Python 3.12 with `venv`, MySQL, and Ollama. Run the following Bash commands from the repository root.
+
+On Ubuntu, install `venv` if needed with `sudo apt install python3.12-venv`.
 
 ### 1. Install Python dependencies
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install flask flask-cors flask-jwt-extended bcrypt mysql-connector-python ollama sentence-transformers faiss-cpu
+```bash
+python3.12 -m venv .venv
+./.venv/bin/python -m pip install flask flask-cors flask-jwt-extended bcrypt mysql-connector-python ollama sentence-transformers faiss-cpu numpy pymupdf
 ```
 
 ### 2. Set up MySQL and the Ollama models
 
-Run the [initialization script](init/mysql_init.sql) as an administrator on a fresh local MySQL instance with the `validate_password` component enabled. The script drops and recreates the `EHAHC` database and changes the instance-wide password policy.
+Start MySQL and Ollama. If Ollama is installed without a service, run `ollama serve` in a separate terminal.
 
-```powershell
-mysql -u root -p -e "source init/mysql_init.sql"
+Run the [initialization script](init/mysql_init.sql) as an administrator on a fresh local MySQL instance with the `validate_password` component enabled. It drops and recreates the `EHAHC` database and changes the instance-wide password policy.
+
+```bash
+mysql -u root -p < init/mysql_init.sql
 ollama pull qwen2
 ollama create english-help -f init/Modelfile
 ```
 
-### 3. Start the backend and frontend
+If MySQL uses socket authentication for `root`, run `sudo mysql < init/mysql_init.sql` for the database setup.
 
-Start the backend on port `5000` and the frontend on port `8000` in separate terminals. The backend command converts numeric student IDs to strings for JWT. Sentence Transformers downloads the embedding model on first use.
+### 3. Generate the handbook index
 
-```powershell
-# Terminal 1
-.\.venv\Scripts\python.exe -c "from app import app, jwt; jwt.user_identity_loader(str); app.run(port=5000)"
+Use a local copy of the handbook PDF. Replace the example path below. The script downloads the embedding model on first use and writes the text chunks and FAISS index to `Faiss/store/`.
+
+```bash
+mkdir -p Faiss/PDF
+cp /path/to/student_handbook.pdf Faiss/PDF/student_handbook.pdf
+(cd Faiss && ../.venv/bin/python pdf_embedding.py student_handbook.pdf)
 ```
 
-```powershell
+### 4. Start the backend and frontend
+
+Start the backend on port `5000` and the frontend on port `8000` in separate terminals. The backend command converts numeric student IDs to strings for JWT.
+
+```bash
+# Terminal 1
+./.venv/bin/python -c "from app import app, jwt; jwt.user_identity_loader(str); app.run(port=5000)"
+```
+
+```bash
 # Terminal 2
-.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory frontend
+./.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory frontend
 ```
 
 Open `http://127.0.0.1:8000/login.html`, register, and sign in with your numeric student ID. This setup is for local demos.
