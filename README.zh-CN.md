@@ -2,10 +2,10 @@
 
 [English](README.md)
 
-Qutin 是一个面向 Curtin Singapore 学生的本科毕业设计。模型通过 Ollama 在本地运行，网页端支持注册、登录和流式回答。
+Qutin 是一个本科毕业设计项目。模型通过 Ollama 在本地运行，网页端支持注册、登录和流式回答。
 
 - **English Help** 解释英语语法和词义，支持中英文提问和短句翻译。
-- **Student Handbook** 从学生手册中检索相关段落，再用 Qwen2 生成回答。仓库已包含手册文本分块和 FAISS 索引。
+- **Student Handbook** 使用检索增强生成（RAG）。系统用 `all-MiniLM-L6-v2` 将问题转成向量，通过 FAISS 检索最相关的三个手册片段，再交给 Qwen2 生成回答。仓库已包含手册文本分块和 FAISS 索引。
 
 ## 技术栈
 

@@ -2,10 +2,10 @@
 
 [Chinese version](README.zh-CN.md)
 
-Qutin is an undergraduate capstone project for students at Curtin Singapore. The web app supports account registration, sign-in, and streaming responses from models running locally through Ollama.
+Qutin is an undergraduate capstone project. The web app supports account registration, sign-in, and streaming responses from models running locally through Ollama.
 
 - **English Help** explains English grammar and vocabulary, answers questions in English or Chinese, and translates short phrases.
-- **Student Handbook** retrieves relevant passages from the handbook and uses Qwen2 to answer questions. The repository includes the text chunks and FAISS index.
+- **Student Handbook** uses retrieval-augmented generation (RAG). It embeds the question with `all-MiniLM-L6-v2`, retrieves the three closest handbook passages with FAISS, and passes them to Qwen2 to generate an answer. The repository includes the text chunks and FAISS index.
 
 ## Tech Stack
 
