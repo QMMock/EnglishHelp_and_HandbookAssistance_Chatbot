@@ -11,10 +11,10 @@ Qutin 是一个本科毕业设计项目。模型通过 Ollama 在本地运行，
 
 | 模块 | 技术 |
 | --- | --- |
-| 前端 | ![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white) |
-| 后端与认证 | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-222222?style=flat-square&logo=flask&logoColor=white) · Flask-JWT-Extended、bcrypt |
-| 数据库 | ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) |
-| 模型与检索 | ![Ollama](https://img.shields.io/badge/Ollama-222222?style=flat-square&logo=ollama&logoColor=white) ![Qwen2](https://img.shields.io/badge/Qwen2-6950EF?style=flat-square&logo=qwen&logoColor=white) ![Sentence Transformers: all-MiniLM-L6-v2](https://img.shields.io/badge/Sentence_Transformers-all--MiniLM--L6--v2-334155?style=flat-square&logo=huggingface&logoColor=FFD21E) ![FAISS](https://img.shields.io/badge/FAISS-475569?style=flat-square) |
+| 前端 | [![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://html.spec.whatwg.org/) [![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white)](https://www.w3.org/Style/CSS/) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://tc39.es/ecma262/) [![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/docs/5.3/) |
+| 后端与认证 | [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![Flask](https://img.shields.io/badge/Flask-222222?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/en/stable/) · Flask-JWT-Extended、bcrypt |
+| 数据库 | [![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/) |
+| 模型与检索 | [![Ollama](https://img.shields.io/badge/Ollama-222222?style=flat-square&logo=ollama&logoColor=white)](https://ollama.com/) [![Qwen2](https://img.shields.io/badge/Qwen2-6950EF?style=flat-square&logo=qwen&logoColor=white)](https://qwen.ai/blog?id=qwen2) [![Sentence Transformers: all-MiniLM-L6-v2](https://img.shields.io/badge/Sentence_Transformers-all--MiniLM--L6--v2-334155?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) [![FAISS](https://img.shields.io/badge/FAISS-475569?style=flat-square)](https://faiss.ai/) |
 | PDF 处理 | PyMuPDF |
 
 ## 本地运行
